@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ガイヘキウォッシュ LP ワイヤーフレーム（トップ）</title>
+<style>
+  :root{
+    --line:#333;
+    --muted:#777;
+    --bg:#fafafa;
+    --box:#fff;
+    --accent:#0a6cb8;
+    --accent2:#f0a000;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;background:var(--bg);color:#222;line-height:1.6}
+  .wf{max-width:1080px;margin:0 auto;background:#fff}
+  .label{display:inline-block;font-size:11px;color:var(--muted);background:#eee;padding:2px 8px;border-radius:3px;margin-bottom:4px;letter-spacing:.1em}
+  .box{border:1.5px dashed var(--line);padding:18px;margin:0;background:var(--box)}
+  .filled{background:#f3f3f3}
+  .img{background:repeating-linear-gradient(45deg,#ddd 0 8px,#e8e8e8 8px 16px);border:1px solid #aaa;display:flex;align-items:center;justify-content:center;color:#666;font-size:12px}
+  .row{display:flex;gap:12px}
+  .row > *{flex:1}
+  h1,h2,h3{font-weight:bold}
+  h1{font-size:26px;margin:8px 0}
+  h2{font-size:20px;margin:12px 0 8px;border-left:6px solid var(--accent);padding-left:10px}
+  h3{font-size:15px;margin:6px 0}
+  /* Header */
+  .header{position:sticky;top:0;background:#fff;border-bottom:1.5px dashed var(--line);padding:10px 16px;z-index:10}
+  .header-row{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-weight:bold;font-size:18px;color:var(--accent)}
+  .gnav{display:flex;gap:12px;font-size:13px;flex-wrap:wrap}
+  .cta-btn{background:var(--accent2);color:#fff;padding:6px 12px;border-radius:4px;font-size:12px;text-decoration:none;display:inline-block}
+  .cta-btn.sub{background:var(--accent)}
+  /* Hero */
+  .hero{display:flex;gap:16px;padding:32px 16px;background:#eef6fb}
+  .hero-text{flex:1}
+  .hero-img{flex:1;height:280px}
+  .hero-tag{color:var(--accent);font-weight:bold;font-size:13px}
+  .hero h1{font-size:30px;line-height:1.3}
+  .feat{display:flex;gap:8px;margin:12px 0}
+  .feat span{background:#fff;border:1px solid #ccc;padding:4px 10px;border-radius:20px;font-size:12px}
+  .hero-cta{display:flex;gap:8px;margin-top:16px}
+  .hero-cta a{padding:12px 18px;font-size:14px}
+  /* Sections */
+  section{padding:32px 16px;border-top:1.5px dashed var(--line)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .card{border:1px solid #ccc;padding:14px;background:#fff;border-radius:6px}
+  .card .img{height:120px;margin-bottom:8px}
+  table.compare{width:100%;border-collapse:collapse}
+  table.compare th,table.compare td{border:1px solid #bbb;padding:8px;text-align:center;font-size:13px}
+  table.compare th{background:#eee}
+  .steps{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .step{flex:1;min-width:120px;text-align:center;border:1px solid #bbb;padding:10px;background:#fff;border-radius:6px}
+  .arrow{color:#999;font-weight:bold}
+  .price-card{border:2px solid var(--accent2);padding:24px;background:#fff8e6;text-align:center;border-radius:8px}
+  .price-card .big{font-size:24px;font-weight:bold;color:var(--accent2);margin:6px 0}
+  .sim{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .sim div{background:#fff;border:1px solid #ccc;padding:14px;text-align:center;border-radius:6px}
+  .testimonial{border:1px solid #ccc;padding:12px;background:#fff;border-radius:6px}
+  .stars{color:#f5a623}
+  .faq-item{border-bottom:1px solid #ccc;padding:12px 0;font-size:14px;display:flex;justify-content:space-between}
+  .cta-block{background:var(--accent);color:#fff;padding:28px;text-align:center;border-radius:8px;margin:0 16px}
+  .cta-block h2{border:none;color:#fff;padding:0}
+  .cta-block-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .cta-block-btns a{background:#fff;color:var(--accent);padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:bold}
+  .footer{background:#222;color:#eee;padding:32px 16px;font-size:13px}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:16px;margin-top:16px}
+  .footer h3{color:#fff;font-size:14px;border-bottom:1px solid #555;padding-bottom:6px;margin-bottom:8px}
+  .footer ul{list-style:none}
+  .footer li{padding:4px 0}
+  .copyright{margin-top:24px;text-align:center;color:#888;font-size:12px}
+  /* Mobile floating CTA */
+  .mobile-cta{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1.5px dashed var(--line);display:none;padding:8px;gap:6px;z-index:100}
+  .mobile-cta a{flex:1;text-align:center;padding:10px;background:var(--accent);color:#fff;border-radius:4px;text-decoration:none;font-size:12px}
+  @media(max-width:640px){
+    .hero{flex-direction:column}
+    .grid-3,.grid-4,.grid-5,.footer-grid{grid-template-columns:1fr 1fr}
+    .sim{grid-template-columns:1fr}
+    .mobile-cta{display:flex}
+    body{padding-bottom:60px}
+  }
+</style>
+</head>
+<body>
+<div class="wf">
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-row">
+      <div class="logo">[LOGO] ガイヘキウォッシュ</div>
+      <div>
+        <span style="font-size:13px;color:var(--muted)">📞 0120-425-756（9:00-18:00）</span>
+        <a class="cta-btn sub" href="#">🧮 オンライン見積</a>
+        <a class="cta-btn" href="#">✉ お問い合わせ</a>
+      </div>
+    </div>
+    <nav class="gnav" style="margin-top:8px">
+      <span>ガイヘキウォッシュについて</span>
+      <span>サービス内容</span>
+      <span>料金</span>
+      <span>お客様の声</span>
+      <span>店舗紹介</span>
+      <span>フランチャイズ</span>
+      <span>コラム</span>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" style="border-top:none">
+    <div class="hero-text">
+      <span class="label">FIRST VIEW</span>
+      <div class="hero-tag">【特許工法】外壁洗浄専門店</div>
+      <h1>高圧洗浄を使わない、<br>やさしい外壁クリーニング</h1>
+      <div class="feat">
+        <span>✓ 足場不要</span>
+        <span>✓ 1日で完了</span>
+        <span>✓ 90日保証</span>
+      </div>
+      <div class="hero-cta">
+        <a class="cta-btn" href="#">🧮 無料オンライン見積もり ▶</a>
+        <a class="cta-btn sub" href="#">📞 0120-425-756</a>
+      </div>
+    </div>
+    <div class="img hero-img">[ビフォーアフター画像 / 動画]</div>
+  </section>
+
+  <!-- ===== 共感 ===== -->
+  <section>
+    <span class="label">SECTION 1：共感</span>
+    <h2>こんな外壁のお悩み、ありませんか？</h2>
+    <div class="grid-4">
+      <div class="card"><div class="img">[🏠]</div><h3>外壁が黒ずんできた</h3></div>
+      <div class="card"><div class="img">[💰]</div><h3>塗装はお金がかかる</h3></div>
+      <div class="card"><div class="img">[🔇]</div><h3>工事の騒音が心配</h3></div>
+      <div class="card"><div class="img">[⚠️]</div><h3>壁を傷めたくない</h3></div>
+    </div>
+    <p style="text-align:center;margin-top:12px;color:var(--accent);font-weight:bold">↓ ガイヘキウォッシュなら、ぜんぶ解決できます。</p>
+  </section>
+
+  <!-- ===== 3つの理由 ===== -->
+  <section>
+    <span class="label">SECTION 2：強み</span>
+    <h2>選ばれる 3 つの理由</h2>
+    <div class="grid-3">
+      <div class="card">
+        <div style="color:var(--accent2);font-weight:bold">POINT 01</div>
+        <div class="img">[画像]</div>
+        <h3>特許取得の独自工法</h3>
+        <p style="font-size:13px;color:var(--muted)">特許第7466968号</p>
+      </div>
+      <div class="card">
+        <div style="color:var(--accent2);font-weight:bold">POINT 02</div>
+        <div class="img">[画像]</div>
+        <h3>足場不要で1日完了</h3>
+        <p style="font-size:13px;color:var(--muted)">伸縮ポール使用</p>
+      </div>
+      <div class="card">
+        <div style="color:var(--accent2);font-weight:bold">POINT 03</div>
+        <div class="img">[画像]</div>
+        <h3>専用洗浄剤で外壁にやさしい</h3>
+        <p style="font-size:13px;color:var(--muted)">JIS K 5600-6-1:2016 適合</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ビフォーアフター ===== -->
+  <section>
+    <span class="label">SECTION 3：実績</span>
+    <h2>施工ビフォーアフター</h2>
+    <div class="row">
+      <div class="card">
+        <div class="row">
+          <div class="img" style="height:140px">BEFORE</div>
+          <div class="img" style="height:140px">AFTER</div>
+        </div>
+        <p style="font-size:13px;margin-top:6px">栃木県 戸建住宅 130㎡ / 4時間 / ¥117,370</p>
+      </div>
+      <div class="card">
+        <div class="row">
+          <div class="img" style="height:140px">BEFORE</div>
+          <div class="img" style="height:140px">AFTER</div>
+        </div>
+        <p style="font-size:13px;margin-top:6px">東京都 マンション 250㎡ / 6時間 / ¥220,000</p>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:14px"><a class="cta-btn sub" href="#">→ 施工事例をもっと見る</a></p>
+  </section>
+
+  <!-- ===== 比較表 ===== -->
+  <section>
+    <span class="label">SECTION 4：比較</span>
+    <h2>「塗装」と「洗浄」、どちらを選ぶ？</h2>
+    <table class="compare">
+      <tr><th></th><th>従来の外壁塗装</th><th style="background:#fff8e6">ガイヘキウォッシュ</th></tr>
+      <tr><td>費用</td><td>60〜150万円</td><td><strong>3〜15万円</strong></td></tr>
+      <tr><td>工期</td><td>10〜14日</td><td><strong>1日</strong></td></tr>
+      <tr><td>足場</td><td>必要</td><td><strong>不要</strong></td></tr>
+      <tr><td>騒音</td><td>あり</td><td><strong>ほぼなし</strong></td></tr>
+      <tr><td>壁への負担</td><td>あり</td><td><strong>最小限</strong></td></tr>
+      <tr><td>保証</td><td>施工会社による</td><td><strong>90日無料再洗浄</strong></td></tr>
+    </table>
+  </section>
+
+  <!-- ===== サービスの流れ ===== -->
+  <section>
+    <span class="label">SECTION 5：フロー</span>
+    <h2>ご依頼から完了までの流れ</h2>
+    <div class="steps">
+      <div class="step"><div class="img" style="height:60px">📞</div>①問合せ</div>
+      <span class="arrow">→</span>
+      <div class="step"><div class="img" style="height:60px">📋</div>②見積り</div>
+      <span class="arrow">→</span>
+      <div class="step"><div class="img" style="height:60px">👷</div>③日程確定</div>
+      <span class="arrow">→</span>
+      <div class="step"><div class="img" style="height:60px">💧</div>④施工当日</div>
+      <span class="arrow">→</span>
+      <div class="step"><div class="img" style="height:60px">✅</div>⑤完了確認</div>
+    </div>
+  </section>
+
+  <!-- ===== 料金 ===== -->
+  <section>
+    <span class="label">SECTION 6：料金</span>
+    <h2>料金プラン</h2>
+    <div class="price-card">
+      <h3>スタンダード手洗いプラン</h3>
+      <div class="big">基本料金 2,970円 + 880円/㎡</div>
+      <p style="font-size:13px;color:var(--muted)">伸縮ポール仕様 / 足場不要 / 90日無料再洗浄保証</p>
+    </div>
+    <div class="sim">
+      <div><strong>30㎡</strong><br><span style="color:var(--accent2);font-weight:bold">29,370円</span></div>
+      <div><strong>80㎡</strong><br><span style="color:var(--accent2);font-weight:bold">73,370円</span></div>
+      <div><strong>130㎡</strong><br><span style="color:var(--accent2);font-weight:bold">117,370円</span></div>
+    </div>
+    <p style="text-align:center;margin-top:14px">
+      <a class="cta-btn sub" href="#">→ 詳しい料金を見る</a>
+      <a class="cta-btn" href="#">→ 無料で見積もる</a>
+    </p>
+  </section>
+
+  <!-- ===== 対応建物 ===== -->
+  <section>
+    <span class="label">SECTION 7：対応物件</span>
+    <h2>対応している建物</h2>
+    <div class="grid-5">
+      <div class="card" style="text-align:center"><div class="img" style="height:60px">🏠</div>戸建</div>
+      <div class="card" style="text-align:center"><div class="img" style="height:60px">🏢</div>マンション</div>
+      <div class="card" style="text-align:center"><div class="img" style="height:60px">🏪</div>商業施設</div>
+      <div class="card" style="text-align:center"><div class="img" style="height:60px">🏭</div>工場</div>
+      <div class="card" style="text-align:center"><div class="img" style="height:60px">🅿️</div>駐車場</div>
+    </div>
+  </section>
+
+  <!-- ===== 声 ===== -->
+  <section>
+    <span class="label">SECTION 8：お客様の声</span>
+    <h2>お客様の声</h2>
+    <div class="grid-3">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <div class="img" style="height:60px;width:60px;border-radius:50%;margin:6px 0">[顔]</div>
+        <p>「新築のようにきれいになった！」</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:6px">50代 / 栃木県</p>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <div class="img" style="height:60px;width:60px;border-radius:50%;margin:6px 0">[顔]</div>
+        <p>「思ったより安く、早かった」</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:6px">40代 / 東京都</p>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <div class="img" style="height:60px;width:60px;border-radius:50%;margin:6px 0">[顔]</div>
+        <p>「近所への配慮もあって安心」</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:6px">60代 / 大阪府</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section>
+    <span class="label">SECTION 9：FAQ</span>
+    <h2>よくあるご質問</h2>
+    <div class="faq-item"><span>Q. どんな汚れに対応できますか？</span><span>▼</span></div>
+    <div class="faq-item"><span>Q. 雨の日でも施工できますか？</span><span>▼</span></div>
+    <div class="faq-item"><span>Q. 足場が必要なケースはありますか？</span><span>▼</span></div>
+    <div class="faq-item"><span>Q. 全国どこでも対応していますか？</span><span>▼</span></div>
+    <div class="faq-item"><span>Q. 支払い方法は？</span><span>▼</span></div>
+  </section>
+
+  <!-- ===== CTA バナー ===== -->
+  <section style="padding:32px 0">
+    <div class="cta-block">
+      <h2 style="font-size:22px">まずは無料で見積もりを取ってみませんか？</h2>
+      <div class="cta-block-btns">
+        <a href="#">📞 電話する（0120-425-756）</a>
+        <a href="#">🧮 オンライン見積もり</a>
+        <a href="#">✉ お問い合わせ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 会社情報 ===== -->
+  <section>
+    <span class="label">SECTION 10：会社情報</span>
+    <h2>運営会社</h2>
+    <div class="row">
+      <div class="card">
+        <p><strong>ガイヘキメンテナンス株式会社</strong></p>
+        <p>〒320-0013 栃木県宇都宮市上大曽町425-5</p>
+        <p>特許第7466968号 / 商標登録第6772765号</p>
+        <p style="margin-top:8px"><a class="cta-btn sub" href="#">→ 会社概要詳しく</a></p>
+      </div>
+      <div class="img" style="height:140px">[Googleマップ]</div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="logo" style="color:#fff">[LOGO] ガイヘキウォッシュ</div>
+    <p style="margin-top:8px">〒320-0013 栃木県宇都宮市上大曽町425-5 / TEL: 0120-425-756（9:00-18:00）</p>
+    <div class="footer-grid">
+      <div>
+        <h3>サイトマップ</h3>
+        <ul>
+          <li>・トップ</li>
+          <li>・ガイヘキウォッシュとは</li>
+          <li>・お客様の声</li>
+          <li>・店舗紹介</li>
+          <li>・コラム</li>
+        </ul>
+      </div>
+      <div>
+        <h3>サービス</h3>
+        <ul>
+          <li>・サービス内容</li>
+          <li>・料金</li>
+          <li>・オンライン見積もり</li>
+          <li>・お問い合わせ</li>
+        </ul>
+      </div>
+      <div>
+        <h3>会社情報</h3>
+        <ul>
+          <li>・会社概要</li>
+          <li>・フランチャイズ</li>
+          <li>・特定商取引法表記</li>
+          <li>・プライバシーポリシー</li>
+        </ul>
+      </div>
+      <div>
+        <h3>SNS</h3>
+        <ul>
+          <li>・Instagram</li>
+          <li>・Facebook</li>
+          <li>・X (Twitter)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© GAIHEKI MAINTENANCE Co., Ltd.</div>
+  </footer>
+
+</div>
+
+<!-- Mobile floating CTA -->
+<div class="mobile-cta">
+  <a href="#">📞 電話</a>
+  <a href="#">✉ 問合せ</a>
+  <a href="#">🧮 見積</a>
+</div>
+
+</body>
+</html>
